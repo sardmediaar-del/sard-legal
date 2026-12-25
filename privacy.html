@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Sard Media Publisher</title>
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0B1120; color: #E2E8F0; line-height: 1.7; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
-    h1 { color: #F59E0B; }
-    h2 { color: #F8FAFC; font-size: 18px; margin-top: 28px; }
-    a { color: #10B981; text-decoration: none; }
-    .card { background: #101726; border: 1px solid #24324D; border-radius: 14px; padding: 28px; }
-    .muted { color: #94A3B8; font-size: 14px; }
-  </style>
+  <title>Privacy Policy — Sard Studio Publisher</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 </head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <p><a href="index.html">&larr; Back to Home</a></p>
-      <h1>Privacy Policy</h1>
-      <p class="muted">Effective Date: December 25, 2026</p>
-      <h2>1. Data Accessed</h2>
-      <p>Sard Media Publisher only accesses the TikTok and YouTube accounts explicitly authorized by the brand owner via OAuth (basic profile information and video posting permissions).</p>
-      <h2>2. Data Storage &amp; Sharing</h2>
-      <p>OAuth tokens are stored locally on the brand owner's computer and used solely to publish approved videos. No personal data is sold, rented, or shared with third parties.</p>
-      <h2>3. Revoking Access &amp; Data Deletion</h2>
-      <p>You may revoke access at any time in TikTok Settings &rarr; Security &rarr; Manage app permissions (or Google Account Security settings). For removal requests, contact <a href="mailto:sardmedia.ar@gmail.com">sardmedia.ar@gmail.com</a>.</p>
+<body class="min-h-screen bg-[#0B1120] text-slate-200">
+  <header class="border-b border-slate-800/80 bg-[#0B1120]/90">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
+      <a href="index.html" class="font-bold text-white">Sard <span class="text-amber-400">Studio Publisher</span></a>
+      <div class="flex gap-4 text-xs text-slate-300">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="terms.html" class="hover:text-white">Terms of Service</a>
+      </div>
     </div>
-  </div>
+  </header>
+  <main class="mx-auto max-w-4xl px-4 py-12">
+    <div class="rounded-2xl border border-slate-800 bg-[#11192E] p-7 text-sm leading-relaxed text-slate-300">
+      <h1 class="text-2xl font-bold text-amber-400">Privacy Policy</h1>
+      <p class="mt-1 text-xs text-slate-400">Effective Date: December 25, 2026</p>
+      <h2 class="mt-6 text-base font-bold text-white">1. Information We Access</h2>
+      <p class="mt-1">When a creator clicks <em>Continue with TikTok</em>, Sard Studio Publisher requests only the OAuth scopes required to operate the publishing studio: basic profile information (<code>user.info.basic</code>) and video publishing/upload permissions (<code>video.upload</code>, <code>video.publish</code>).</p>
+      <h2 class="mt-5 text-base font-bold text-white">2. How Data Is Stored &amp; Used</h2>
+      <p class="mt-1">OAuth access tokens are stored exclusively on the creator's local machine and are used solely to publish videos explicitly approved by the creator. We do not sell, rent, advertise against, or share personal data with third parties.</p>
+      <h2 class="mt-5 text-base font-bold text-white">3. Revoking Access &amp; Deletion</h2>
+      <p class="mt-1">You can revoke access at any time in TikTok under <strong>Settings &amp; privacy → Security → Manage app permissions</strong>. To request deletion of any stored records, email <a href="mailto:sardmedia.ar@gmail.com" class="text-emerald-400 hover:underline">sardmedia.ar@gmail.com</a>.</p>
+    </div>
+  </main>
 </body>
 </html>

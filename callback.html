@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting TikTok — Sard Studio Publisher</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="flex min-h-screen items-center justify-center bg-[#0B1120] p-4 text-slate-200">
+  <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-[#11192E] p-6 text-center shadow-2xl">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-500 text-lg font-black text-slate-950">S</div>
+    <h1 class="mt-4 text-lg font-bold text-white">Completing TikTok Authorization</h1>
+    <p id="cbMsg" class="mt-2 text-xs leading-relaxed text-slate-300">Exchanging your authorization code securely with your local publisher bridge...</p>
+    <a id="backBtn" href="index.html#studio" class="mt-5 inline-block rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400">
+      Return to Studio
+    </a>
+  </div>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const err = params.get('error_description') || params.get('error');
+      const msg = document.getElementById('cbMsg');
+      if (err) {
+        msg.textContent = 'Authorization declined or cancelled: ' + err;
+        return;
+      }
+      if (!code) {
+        msg.textContent = 'No authorization code received from TikTok.';
+        return;
+      }
+      try {
+        const r = await fetch('http://127.0.0.1:8000/api/tiktok/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            brand: 'sard',
+            code,
+            redirect_uri: window.location.origin + window.location.pathname
+          })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || 'Token exchange failed');
+        msg.textContent = 'TikTok account connected successfully! Returning you to Sard Studio Publisher...';
+        setTimeout(() => { window.location.href = 'index.html#studio'; }, 1500);
+      } catch (e) {
+        msg.textContent = 'Could not finish connection: ' + e.message + '. Make sure server.py is running on 127.0.0.1:8000.';
+      }
+    })();
+  </script>
+</body>
+</html>

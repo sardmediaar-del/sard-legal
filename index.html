@@ -1,31 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sard Media Publisher</title>
+  <title>Sard Studio Publisher — Official Creator Publishing Workspace</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B1120',
+            surface: '#11192E',
+            gold: '#F59E0B',
+            emeraldBrand: '#10B981'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0B1120; color: #E2E8F0; line-height: 1.6; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
-    h1 { color: #F59E0B; margin-bottom: 8px; }
-    a { color: #10B981; text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    .links { margin-top: 28px; display: flex; gap: 20px; }
-    .card { background: #101726; border: 1px solid #24324D; border-radius: 14px; padding: 28px; }
-    .muted { color: #94A3B8; font-size: 14px; }
+    body { background: #0B1120; color: #E2E8F0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .glass { background: linear-gradient(180deg, rgba(17,25,46,0.92), rgba(11,17,32,0.96)); border: 1px solid rgba(148,163,184,0.16); }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Sard Media Publisher (سَرْد)</h1>
-      <p>Private content-publishing tool operated solely by the owner of the Sard Arabic educational media brand to upload original short-form documentary videos to authorized TikTok and YouTube accounts.</p>
-      <div class="links">
-        <a href="terms.html">Terms of Service</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </div>
-      <p class="muted" style="margin-top:28px;">Contact: sardmedia.ar@gmail.com</p>
+<body class="min-h-screen antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-emerald-500 text-sm font-black text-slate-950">S</span>
+        <span class="text-base font-bold tracking-tight text-white">Sard <span class="text-amber-400">Studio Publisher</span></span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="#studio" class="hover:text-white">Studio App</a>
+        <a href="#features" class="hover:text-white">Features</a>
+        <a href="#workflow" class="hover:text-white">Workflow</a>
+        <a href="terms.html" class="hover:text-white">Terms</a>
+        <a href="privacy.html" class="hover:text-white">Privacy</a>
+      </nav>
+      <button id="headerConnectBtn" type="button" class="rounded-lg bg-white px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400">
+        Continue with TikTok
+      </button>
     </div>
-  </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 lg:pt-20">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
+          Official Creator Publishing Tool • Sard (سَرْد)
+        </span>
+        <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+          Review, approve &amp; publish educational documentaries to TikTok &amp; YouTube.
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Sard Studio Publisher is a creator-operated desktop &amp; web workspace built for the Sard (سَرْد) Arabic educational media brand. Creators authorize their account with TikTok Login Kit, preview rendered videos, configure caption and privacy controls, and publish approved videos directly via the official Content Posting API.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="heroConnectBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400">
+            Continue with TikTok
+          </button>
+          <a href="#studio" class="inline-flex items-center rounded-xl border border-slate-700 bg-surface px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500">
+            Open Publishing Studio
+          </a>
+        </div>
+        <p id="connBanner" class="mt-4 text-xs text-slate-400">
+          Connection status: <span id="connStatus" class="font-semibold text-amber-300">Not connected</span>
+        </p>
+      </div>
+
+      <!-- Visual Studio Preview Card -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">Sard Studio • Creator Review Queue</span>
+        </div>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-obsidian p-3.5">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">OAuth 2.0 Security</p>
+            <p class="mt-1 text-sm font-bold text-white">TikTok Login Kit</p>
+            <p class="mt-1 text-xs text-slate-400">Tokens remain scoped to authorized creator publishing permissions only.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian p-3.5">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-amber-400">Human Review First</p>
+            <p class="mt-1 text-sm font-bold text-white">Manual Approval</p>
+            <p class="mt-1 text-xs text-slate-400">No video is uploaded until the owner reviews captions and privacy level.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian p-3.5 sm:col-span-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-cyan-400">Supported Formats</p>
+            <p class="mt-1 text-sm font-bold text-white">16:9 YouTube Documentaries &amp; 9:16 TikTok Videos</p>
+            <p class="mt-1 text-xs text-slate-400">H.264/AAC MP4 output with broadcast loudness normalization and creator-controlled metadata.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Publishing Studio UI -->
+  <section id="studio" class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="glass rounded-2xl p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-white">Publishing Studio Workspace</h2>
+          <p class="text-xs text-slate-400">Preview your draft, set caption &amp; TikTok privacy options, and publish via your authorized session.</p>
+        </div>
+        <span id="studioBadge" class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
+          Connect TikTok to enable live posting
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-5">
+        <!-- Left: Video Preview -->
+        <div class="lg:col-span-2">
+          <div class="rounded-2xl border border-slate-800 bg-obsidian p-4">
+            <div class="flex aspect-[9/16] max-h-[380px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-700 bg-slate-950/60 text-center">
+              <video id="videoPreview" class="hidden h-full w-full object-contain" controls></video>
+              <div id="videoPlaceholder" class="px-4">
+                <p class="text-sm font-semibold text-white">Draft Video Preview</p>
+                <p class="mt-1 text-xs text-slate-400">Select a rendered MP4 locally to preview before publishing.</p>
+                <label class="mt-4 inline-block cursor-pointer rounded-lg border border-slate-700 bg-surface px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-amber-400">
+                  Choose MP4 File
+                  <input id="videoFileInput" type="file" accept="video/mp4" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <p id="selectedFileName" class="mt-2.5 truncate text-center text-[11px] text-slate-400">No file selected yet</p>
+          </div>
+        </div>
+
+        <!-- Right: Post Metadata & TikTok UX Controls -->
+        <form id="publishForm" class="space-y-4 lg:col-span-3">
+          <div>
+            <label for="postTitle" class="block text-xs font-semibold text-slate-300">Title / Caption</label>
+            <input id="postTitle" type="text" maxlength="150" value="ليه مكتبة الإسكندرية مانتهتش في ليلة واحدة؟ #سرد #تاريخ"
+              class="mt-1.5 w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="privacySelect" class="block text-xs font-semibold text-slate-300">Who can view this video</label>
+              <select id="privacySelect" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+                <option value="SELF_ONLY">Only me (Private)</option>
+                <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+                <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+              </select>
+            </div>
+            <div>
+              <label for="localBackend" class="block text-xs font-semibold text-slate-300">Local Publisher Bridge</label>
+              <input id="localBackend" type="text" value="http://127.0.0.1:8000"
+                class="mt-1.5 w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-xs font-mono text-slate-300 focus:border-amber-400 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-obsidian p-4">
+            <p class="text-xs font-semibold text-slate-300">Allow users to:</p>
+            <div class="mt-2.5 flex flex-wrap gap-5 text-xs text-slate-200">
+              <label class="flex items-center gap-2"><input id="allowComment" type="checkbox" checked class="accent-amber-500" /> Comment</label>
+              <label class="flex items-center gap-2"><input id="allowDuet" type="checkbox" checked class="accent-amber-500" /> Duet</label>
+              <label class="flex items-center gap-2"><input id="allowStitch" type="checkbox" checked class="accent-amber-500" /> Stitch</label>
+            </div>
+            <label class="mt-3 flex items-start gap-2 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+              <input id="consentCheck" type="checkbox" class="mt-0.5 accent-amber-500" />
+              <span>I confirm this video is original educational content for Sard Media and consent to uploading it to my authorized TikTok account under TikTok's terms.</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="publishTiktokBtn" type="submit" class="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+              Publish to TikTok
+            </button>
+            <button id="checkBackendBtn" type="button" class="rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-500">
+              Check Bridge Status
+            </button>
+          </div>
+
+          <div id="publishStatusBox" class="hidden rounded-xl border p-3.5 text-xs"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h2 class="text-2xl font-bold text-white">Built for responsible creator publishing</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-base font-bold text-amber-400">Explicit User Consent</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300">Creators explicitly choose visibility (Only Me, Friends, or Public), toggle comments, duet, and stitch permissions, and approve each post before upload.</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-base font-bold text-emerald-400">Official OAuth 2.0 Flow</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300">Authenticates strictly via TikTok Login Kit (`user.info.basic`, `video.upload`, `video.publish`) with automatic HTTPS callback handling and local token storage.</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-base font-bold text-cyan-400">Original Documentary Focus</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300">Designed exclusively for Sard (سَرْد) Arabic science, history, psychology, and space storytelling—never used for spam or third-party automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" class="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
+    <div class="glass rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-white">How It Works</h2>
+      <ol class="mt-4 grid gap-4 text-xs text-slate-300 sm:grid-cols-4">
+        <li class="rounded-xl bg-obsidian p-4"><span class="font-bold text-amber-400">1. Connect</span><p class="mt-1">Click <em>Continue with TikTok</em> to authorize your account via Login Kit.</p></li>
+        <li class="rounded-xl bg-obsidian p-4"><span class="font-bold text-amber-400">2. Preview</span><p class="mt-1">Select your rendered MP4 and review visuals, audio, and script accuracy.</p></li>
+        <li class="rounded-xl bg-obsidian p-4"><span class="font-bold text-amber-400">3. Configure</span><p class="mt-1">Edit your caption, select privacy visibility, and confirm interaction toggles.</p></li>
+        <li class="rounded-xl bg-obsidian p-4"><span class="font-bold text-amber-400">4. Publish</span><p class="mt-1">Click <em>Publish to TikTok</em> to send via the official Content Posting API.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-obsidian/90 py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-400 sm:px-6">
+      <p>© 2026 Sard Studio Publisher (سَرْد) • Contact: <a href="mailto:sardmedia.ar@gmail.com" class="text-emerald-400 hover:underline">sardmedia.ar@gmail.com</a></p>
+      <div class="flex gap-5">
+        <a href="terms.html" class="hover:text-white">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const backendInput = document.getElementById('localBackend');
+    const connStatus = document.getElementById('connStatus');
+    const studioBadge = document.getElementById('studioBadge');
+    const statusBox = document.getElementById('publishStatusBox');
+
+    function showStatus(msg, ok = true) {
+      statusBox.textContent = msg;
+      statusBox.className = 'rounded-xl border p-3.5 text-xs ' + (ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200' : 'border-rose-500/40 bg-rose-500/10 text-rose-200');
+      statusBox.classList.remove('hidden');
+    }
+
+    async function refreshStatus() {
+      const base = backendInput.value.replace(/\/+$/, '');
+      try {
+        const r = await fetch(`${base}/api/health`);
+        const d = await r.json();
+        if (d.tiktok_connected) {
+          connStatus.textContent = 'Connected via TikTok OAuth';
+          connStatus.className = 'font-semibold text-emerald-400';
+          studioBadge.textContent = 'TikTok Connected • Ready to Publish';
+          studioBadge.className = 'rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300';
+        } else {
+          connStatus.textContent = 'Bridge online (TikTok not connected yet)';
+        }
+        return d;
+      } catch {
+        connStatus.textContent = 'Local publisher bridge offline';
+        return null;
+      }
+    }
+
+    async function startTikTokLogin() {
+      const base = backendInput.value.replace(/\/+$/, '');
+      try {
+        const r = await fetch(`${base}/api/tiktok/auth-url?brand=sard`);
+        const d = await r.json();
+        if (!r.ok || !d.auth_url) throw new Error(d.detail || 'Missing TIKTOK_CLIENT_KEY in local .env');
+        window.location.href = d.auth_url;
+      } catch (e) {
+        showStatus('Start your local publisher bridge (server.py) with TIKTOK_CLIENT_KEY configured in .env to authorize TikTok: ' + e.message, false);
+      }
+    }
+
+    document.getElementById('headerConnectBtn').addEventListener('click', startTikTokLogin);
+    document.getElementById('heroConnectBtn').addEventListener('click', startTikTokLogin);
+    document.getElementById('checkBackendBtn').addEventListener('click', async () => {
+      const d = await refreshStatus();
+      if (d) showStatus(`Bridge OK • ffmpeg: ${d.ffmpeg} • TikTok connected: ${Boolean(d.tiktok_connected)}`, true);
+      else showStatus('Local bridge is offline. Start uvicorn on 127.0.0.1:8000 to connect.', false);
+    });
+
+    document.getElementById('videoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('selectedFileName').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      const vp = document.getElementById('videoPreview');
+      vp.src = URL.createObjectURL(file);
+      vp.classList.remove('hidden');
+      document.getElementById('videoPlaceholder').classList.add('hidden');
+    });
+
+    document.getElementById('publishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!document.getElementById('consentCheck').checked) {
+        showStatus('Please check the consent box before publishing.', false);
+        return;
+      }
+      const file = document.getElementById('videoFileInput').files[0];
+      if (!file) {
+        showStatus('Please select an MP4 video file to preview and upload.', false);
+        return;
+      }
+      const base = backendInput.value.replace(/\/+$/, '');
+      const fd = new FormData();
+      fd.append('brand', 'sard');
+      fd.append('title', document.getElementById('postTitle').value.trim());
+      fd.append('privacy_level', document.getElementById('privacySelect').value);
+      fd.append('disable_comment', String(!document.getElementById('allowComment').checked));
+      fd.append('disable_duet', String(!document.getElementById('allowDuet').checked));
+      fd.append('disable_stitch', String(!document.getElementById('allowStitch').checked));
+      fd.append('file', file);
+
+      showStatus('Uploading video to TikTok via Content Posting API...', true);
+      try {
+        const r = await fetch(`${base}/api/tiktok/publish-file`, { method: 'POST', body: fd });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || 'Upload failed');
+        showStatus(`Success! Submitted to TikTok (publish_id: ${d.publish_id}).`, true);
+      } catch (err) {
+        showStatus(`TikTok upload error: ${err.message}`, false);
+      }
+    });
+
+    refreshStatus();
+  </script>
 </body>
 </html>
